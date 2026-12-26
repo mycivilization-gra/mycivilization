@@ -1,0 +1,21 @@
+# Zakłada pusty szkic wydania. Pliki gry dokłada potem skrypt autora, a publikacja jest osobnym krokiem.
+name: Szkic wydania
+on:
+  workflow_dispatch:
+    inputs:
+      wersja:
+        description: Numer wersji, np. 1.0.1
+        required: true
+permissions:
+  contents: write
+jobs:
+  szkic:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WERSJA: ${{ inputs.wersja }}
+        run: |
+          [[ "$WERSJA" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Zły numer wersji"; exit 1; }
+          gh release create "v$WERSJA" --draft --title "myCivilization $WERSJA" --notes "W przygotowaniu."
